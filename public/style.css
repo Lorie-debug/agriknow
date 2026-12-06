@@ -282,3 +282,167 @@ dialog h2 .icon { width: 26px; height: 26px; color: var(--leaf); }
 .forgot { text-align: right; margin-top: 10px; font-size: 15px; }
 .forgot a { color: var(--leaf); font-weight: 600; text-decoration: none; }
 .forgot a:hover { text-decoration: underline; }
+
+/* ---------- Base safety: nothing may push the page wider than the screen ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, video { max-width: 100%; height: auto; }
+.icon { height: 1.25em; }                                   /* keep icons square despite height:auto above */
+.card-icon .icon, .info-icon .icon, .admin-stat-icon .icon, .post-icon .icon, .quick-card > div:first-child .icon { height: 26px; }
+.admin-nav .icon { height: 18px; }
+.post-actions .icon { height: 15px; }
+dialog h2 .icon { height: 26px; }
+.admin-bar .icon { height: 16px; }
+.post p, .post h2, .post h3, .comment p, .post-info, .bio, .info-card p, dialog p { overflow-wrap: anywhere; }
+.post-header > div, .comment > div, .table-user > div, .post-info { min-width: 0; }
+
+/* the grids can never be forced wider than a very small screen */
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.admin-stats { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.quick-actions { grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+
+/* use the real visible height on phones (address bar aware) */
+.login-body, .admin-body { min-height: 100vh; min-height: 100dvh; }
+.sidebar { height: 100vh; height: 100dvh; }
+
+/* wrapping where it was missing */
+.post-actions { flex-wrap: wrap; }
+.section-header { flex-wrap: wrap; }
+.photo-row { flex-wrap: wrap; }
+
+/* dialogs never taller than the screen; they scroll inside instead */
+dialog { max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
+
+/* toast stays on screen, even with long text */
+.toast { width: max-content; max-width: 92vw; text-align: center; border-radius: 18px; }
+
+/* comfortable touch targets on touch screens */
+@media (pointer: coarse) {
+    nav a { padding: 12px 14px; }
+    .read-btn, .action-btn, .view-btn, .post-actions button { min-height: 40px; }
+    .pw-wrap button { padding: 10px; }
+}
+
+/* ---------- Large screens (laptops 1200px+ ) ---------- */
+@media (min-width: 1200px) {
+    .container { max-width: 1250px; }
+    .hero { min-height: 580px; }
+    .admin-main { padding: 40px 4%; }
+}
+
+/* ---------- Very large screens (1600px+, 2K / 4K) ---------- */
+@media (min-width: 1600px) {
+    body { font-size: 18px; }
+    header { padding-left: 8%; padding-right: 8%; }
+    .container { max-width: 1400px; }
+    .community-container { max-width: 860px; }
+    .hero { min-height: 680px; padding-left: 10%; }
+    .hero-text { max-width: 720px; }
+    .admin-body { grid-template-columns: 300px 1fr; }
+    .admin-main { max-width: 1700px; }
+}
+@media (min-width: 2200px) {
+    body { font-size: 20px; }
+    .container { max-width: 1700px; }
+    .admin-main { max-width: 2000px; }
+}
+
+/* ---------- Tablets and small laptops (up to 900px) ---------- */
+@media (max-width: 900px) {
+    header { padding: 10px 4%; }
+    .container { margin: 48px auto; }
+    .admin-main { padding: 28px 4%; }
+    .admin-profile { display: flex; align-items: center; gap: 14px; margin: 18px 0; padding-bottom: 16px; }
+    .admin-avatar { margin-bottom: 0; }
+    .admin-nav a { padding: 9px 12px; }
+    .sidebar { padding: 20px 16px; }
+    .profile-card { margin-top: -50px; }
+    .welcome { padding: 52px 6%; }
+}
+
+/* ---------- Phones (up to 600px) ---------- */
+@media (max-width: 600px) {
+    body { font-size: 16px; }
+
+    /* header: logo on top, links underneath */
+    header { justify-content: center; padding: 8px 3%; gap: 4px 12px; }
+    .logo { font-size: 24px; }
+    .logo img { width: 38px; height: 38px; }
+    nav { justify-content: center; gap: 2px; }
+    nav a { padding: 8px 10px; font-size: 15px; }
+
+    /* hero */
+    .hero { min-height: 0; padding: 56px 6% 84px; }
+    .hero p { font-size: 18px; margin-bottom: 24px; }
+    .hero-buttons .btn { width: 100%; text-align: center; }
+
+    /* sections */
+    .container { margin: 36px auto; width: 92%; }
+    .container > h2 { font-size: 26px; margin-bottom: 20px; }
+    .card, .info-card { padding: 20px; }
+    .page-title { padding: 34px 5% 28px; }
+    .welcome { padding: 44px 6%; }
+    .welcome h2 { font-size: 26px; }
+    .welcome .btn { width: 100%; }
+
+    /* community */
+    .community-container { width: 92%; margin: 28px auto; }
+    .post-box, .post { padding: 18px; }
+    .post-meta input { min-width: 0; width: 100%; flex-basis: 100%; }
+    .post-meta select { width: 100%; }
+    .post-box .btn { width: 100%; }
+    .post-actions button { flex: 1 1 auto; justify-content: center; }
+    .comment-form { flex-direction: column; }
+    .comment-form .read-btn { width: 100%; }
+
+    /* profile */
+    .profile-cover { height: 130px; }
+    .profile-card { max-width: 92%; padding: 0 18px 24px; margin-bottom: 20px; }
+    .profile-avatar { width: 96px; height: 96px; margin-top: -48px; }
+    .profile-card h1 { font-size: 26px; }
+    .profile-content { width: 92%; gap: 12px; }
+    .profile-stat { min-width: 0; flex: 1 1 28%; padding: 14px 8px; }
+    .profile-stat h2 { font-size: 24px; }
+    .profile-stat p { font-size: 14px; }
+
+    /* login, sign-up, forgot password */
+    .login-body { padding: 16px; align-items: start; }
+    .login-container { padding: 28px 20px; margin: auto; }
+    .login-container h1, .login-container h2 { font-size: 24px; }
+
+    /* admin dashboard */
+    .admin-main { padding: 20px 4%; }
+    .admin-top h1 { font-size: 28px; }
+    .admin-section { padding: 16px; }
+    .admin-stat { padding: 16px; gap: 12px; }
+    .admin-stat h2 { font-size: 26px; }
+    .admin-nav { gap: 2px; }
+    .admin-nav a { padding: 8px 10px; font-size: 15px; }
+    .admin-post > .post-info { flex: 1 1 calc(100% - 70px); }
+    .admin-post .action-btn { flex: 1 1 auto; }
+    .section-header .view-btn { width: 100%; }
+    .export-row .btn { width: 100%; justify-content: center; text-align: center; }
+
+    /* dialogs */
+    dialog { padding: 20px; width: 94vw; border-radius: 12px; }
+    dialog h2 { font-size: 21px; }
+    .dlg-actions { flex-direction: column-reverse; }
+    .dlg-actions .read-btn, .dlg-actions .btn { width: 100%; text-align: center; }
+
+    footer { padding: 22px 5%; }
+}
+
+/* ---------- Very small phones (up to 360px) ---------- */
+@media (max-width: 360px) {
+    .logo { font-size: 21px; }
+    nav a { padding: 7px 8px; font-size: 14px; }
+    .hero h1 { font-size: 34px; }
+    .login-container { padding: 24px 16px; }
+    .profile-stat { flex-basis: 100%; }
+}
+
+/* ---------- Phones turned sideways (short screens) ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+    .hero { min-height: 0; padding: 36px 6% 60px; }
+    .login-body { align-items: start; }
+    header { position: static; }
+}
