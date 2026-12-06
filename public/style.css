@@ -446,3 +446,45 @@ dialog { max-height: 90vh; max-height: 90dvh; overflow-y: auto; }
     .login-body { align-items: start; }
     header { position: static; }
 }
+
+/* =====================================================================
+   BURGER MENU: paste at the very END of style.css (after the responsive block)
+   ===================================================================== */
+
+/* hidden on desktop and tablets */
+.burger { display: none; }
+
+@media (max-width: 700px) {
+    /* logo on the left, burger button on the right */
+    header { justify-content: space-between; align-items: center; }
+    .burger {
+        display: flex; flex-direction: column; justify-content: center; gap: 5px;
+        width: 44px; height: 44px; padding: 10px; margin-left: auto;
+        background: none; border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+    }
+    .burger:hover { background: var(--sprout); }
+    .burger span { display: block; width: 100%; height: 3px; background: var(--paddy); border-radius: 2px; transition: transform .2s, opacity .2s; }
+
+    /* the three bars turn into an X when open */
+    .menu-open .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-open .burger span:nth-child(2) { opacity: 0; }
+    .menu-open .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* the menu: hidden until opened (only when the script added the burger) */
+    header.has-burger nav {
+        display: none; flex-basis: 100%; flex-direction: column; gap: 0;
+        margin-top: 6px; border-top: 1px solid var(--line);
+        max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto;
+    }
+    header.has-burger.menu-open nav { display: flex; }
+    header.has-burger nav a {
+        padding: 14px 12px; font-size: 17px; text-align: left;
+        border-bottom: 1px solid var(--line); border-left: 4px solid transparent;
+    }
+    header.has-burger nav a:last-child { border-bottom: 0; }
+    header.has-burger nav a.active { background: var(--sprout); border-left-color: var(--husk); border-bottom-color: var(--line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .burger span { transition: none; }
+}
