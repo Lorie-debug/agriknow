@@ -9,6 +9,27 @@ const ago = t => { const m = (Date.now() - t) / 6e4; if (m < 1) return 'Just now
 const fdate = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const page = document.body.dataset.page;
+   (() => {
+    const header = $('header'), nav = header && $('nav', header); if (!nav) return;
+    nav.id = nav.id || 'mainNav';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'burger'; b.setAttribute('aria-controls', nav.id);
+    b.innerHTML = '<span></span><span></span><span></span>';
+    header.insertBefore(b, nav);
+    header.classList.add('has-burger');
+    const set = open => {
+        header.classList.toggle('menu-open', open);
+        b.setAttribute('aria-expanded', String(open));
+        b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    set(false);
+    b.addEventListener('click', () => set(!header.classList.contains('menu-open')));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) set(false); });          // close after choosing a page
+    document.addEventListener('click', e => { if (!header.contains(e.target)) set(false); }); // close when tapping elsewhere
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    matchMedia('(min-width: 701px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
+
 
 /* icons come from icons.svg (Lucide set) */
 const ico = (n, c = '') => `<svg class="icon ${c}" aria-hidden="true"><use href="icons.svg#${String(n).replace(/[^a-z]/g, '')}"></use></svg>`;
