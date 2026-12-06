@@ -1,6 +1,7 @@
 'use strict';
 require('dotenv').config();
 const path = require('path');
+const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const bcrypt = require('bcryptjs');
@@ -21,6 +22,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHOTO_MAX = 150 * 1024, RESET_MIN = 15;
 const TYPES = ['question', 'tip', 'experience'];
 const ICONS = ['sprout', 'flask', 'bug', 'droplets', 'wheat', 'package', 'book', 'leaf', 'tractor'];
+
+/* Vercel only ships files the code visibly reads. This line makes sure public/logo.png (used by the PDF report) is included. */
+try { fs.readFileSync(path.join(__dirname, 'public', 'logo.png')); } catch { /* logo is optional */ }
 
 const app = express();
 app.disable('x-powered-by');
