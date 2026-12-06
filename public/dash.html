@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriKnow - Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-body" data-page="dash">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="admin-logo">
+            <span>AgriKnow</span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-avatar" id="adminAvatar">
+                AD
+            </div>
+
+            <h3 id="adminName">Administrator</h3>
+            <small id="adminRole">Staff Admin</small>
+        </div>
+
+        <nav class="admin-nav">
+
+            <a href="dash.html" class="admin-active"><svg class="icon" aria-hidden="true"><use href="icons.svg#dashboard"></use></svg> Dashboard</a>
+
+            <a href="#" data-act="farmers"><svg class="icon" aria-hidden="true"><use href="icons.svg#users"></use></svg> Farmers</a>
+
+            <a href="#" data-act="posts"><svg class="icon" aria-hidden="true"><use href="icons.svg#posts"></use></svg> Posts</a>
+
+            <a href="#" data-act="questions"><svg class="icon" aria-hidden="true"><use href="icons.svg#question"></use></svg> Questions</a>
+
+            <a href="#" data-act="admins" data-super><svg class="icon" aria-hidden="true"><use href="icons.svg#users"></use></svg> Manage Admins <span class="nav-badge" id="reqBadge" hidden>0</span></a>
+
+            <a href="#" data-act="addinfo"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"></use></svg> Farming Information</a>
+
+            <a href="#" data-act="report"><svg class="icon" aria-hidden="true"><use href="icons.svg#chart"></use></svg> Reports</a>
+
+            <a href="#" data-act="myemail"><svg class="icon" aria-hidden="true"><use href="icons.svg#users"></use></svg> Recovery Email</a>
+
+            <a href="home.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#globe"></use></svg> View Website</a>
+
+            <a href="admin.html" class="logout" data-act="logout"><svg class="icon" aria-hidden="true"><use href="icons.svg#logout"></use></svg> Logout</a>
+
+        </nav>
+
+    </aside>
+
+
+    <main class="admin-main">
+
+        <div class="admin-top">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p id="adminWelcome">Welcome back, Administrator!</p>
+            </div>
+
+            <div class="admin-date">
+                 September 2026
+            </div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <section class="admin-stats">
+
+            <div class="admin-stat">
+
+                <div class="admin-stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#users"></use></svg></div>
+
+                <div>
+                    <h2 id="stF">125</h2>
+                    <p>Total Farmers</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <div class="admin-stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#posts"></use></svg></div>
+
+                <div>
+                    <h2 id="stP">86</h2>
+                    <p>Total Posts</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <div class="admin-stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#question"></use></svg></div>
+
+                <div>
+                    <h2 id="stQ">42</h2>
+                    <p>Questions</p>
+                </div>
+
+            </div>
+
+
+            <div class="admin-stat">
+
+                <div class="admin-stat-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#tip"></use></svg></div>
+
+                <div>
+                    <h2 id="stT">35</h2>
+                    <p>Farming Tips</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+  
+
+        <section class="admin-section" id="secFarmers">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Recent Farmers</h2>
+                    <p>Recently registered users</p>
+                </div>
+
+                <button class="view-btn" id="viewAllF">View All</button>
+
+            </div>
+
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Farmer</th>
+                        <th>Location</th>
+                        <th>Date Joined</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="farmerRows"></tbody>
+
+            </table>
+
+        </section>
+
+
+        <section class="admin-section" id="secPosts">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Recent Community Posts</h2>
+                    <p>Latest farmer activities</p>
+                </div>
+
+                <button class="view-btn" id="viewAllP">Manage Posts</button>
+
+            </div>
+
+
+            <div id="postRows"></div>
+
+        </section>
+
+
+        <section class="admin-section" id="secAdmins" data-super>
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Admin Management</h2>
+                    <p>Approve requests, set roles and manage staff</p>
+                </div>
+
+                <button class="view-btn" data-act="addadmin">Add Admin</button>
+
+            </div>
+
+
+            <h3 class="sub-title">Pending requests</h3>
+
+            <div id="adminReqRows"></div>
+
+            <h3 class="sub-title">Administrators</h3>
+
+            <table class="admin-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Administrator</th>
+                        <th>Role</th>
+                        <th>Added</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="adminRows"></tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <section class="admin-section">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-actions">
+
+                <div class="quick-card">
+
+                    <div><svg class="icon" aria-hidden="true"><use href="icons.svg#users"></use></svg></div>
+
+                    <h3>Manage Farmers</h3>
+
+                    <p>
+                        View and manage registered farmers.
+                    </p>
+
+                    <button class="action-btn" data-act="farmers">
+                        Manage
+                    </button>
+
+                </div>
+
+
+                <div class="quick-card">
+
+                    <div><svg class="icon" aria-hidden="true"><use href="icons.svg#posts"></use></svg></div>
+
+                    <h3>Manage Posts</h3>
+
+                    <p>
+                        Review farmer posts and questions.
+                    </p>
+
+                    <button class="action-btn" data-act="posts">
+                        Manage
+                    </button>
+
+                </div>
+
+
+                <div class="quick-card" data-super>
+
+                    <div><svg class="icon" aria-hidden="true"><use href="icons.svg#users"></use></svg></div>
+
+                    <h3>Manage Admins</h3>
+
+                    <p>
+                        Approve admins, set roles and manage staff.
+                    </p>
+
+                    <button class="action-btn" data-act="admins">
+                        Manage
+                    </button>
+
+                </div>
+
+
+                <div class="quick-card">
+
+                    <div><svg class="icon" aria-hidden="true"><use href="icons.svg#wheat"></use></svg></div>
+
+                    <h3>Farming Information</h3>
+
+                    <p>
+                        Add or update farming information.
+                    </p>
+
+                    <button class="action-btn" data-act="addinfo">
+                        Manage
+                    </button>
+
+                </div>
+
+
+                <div class="quick-card">
+
+                    <div><svg class="icon" aria-hidden="true"><use href="icons.svg#chart"></use></svg></div>
+
+                    <h3>Reports</h3>
+
+                    <p>
+                        Activity summary with Excel and PDF export.
+                    </p>
+
+                    <button class="action-btn" data-act="report">
+                        View &amp; Export
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<script src="script.js"></script>
+</body>
+</html>

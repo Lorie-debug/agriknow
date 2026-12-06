@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriKnow - Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+
+<header>
+     <a class="logo" href="home.html"><img src="logo.png" alt="">Agri<span>Know</span></a>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="info.html">Learn</a>
+        <a href="community.html">Community</a>
+        <a href="profile.html" class="active">Profile</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<section class="profile-cover"></section>
+
+<section class="profile-card">
+    <div class="profile-avatar" id="pAvatar"></div>
+    <h1 id="pName"></h1>
+    <p class="location" id="pLoc"></p>
+    <p class="bio" id="pBio"></p>
+    <button class="btn" id="editBtn">Edit Profile</button>
+</section>
+
+<section class="profile-content">
+    <div class="profile-stat"><h2 id="stPosts">0</h2><p>Posts</p></div>
+    <div class="profile-stat"><h2 id="stQs">0</h2><p>Questions</p></div>
+    <div class="profile-stat"><h2 id="stHelp">0</h2><p>Helpful Votes</p></div>
+</section>
+
+<section class="container">
+    <h2>My Recent Posts</h2>
+    <div id="myPosts"></div>
+</section>
+
+<footer>
+    <p>© 2026 AgriKnow</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

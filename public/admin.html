@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriKnow - Admin Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body" data-page="admin">
+
+    <div class="login-container">
+
+        <div class="login-logo"><img src="logo.png" alt="agrinow" height="80px" width="80px">
+            
+        </div>
+
+        
+        <h2>Administrator Login</h2>
+        <p class="login-subtitle">Authorized administrators only.</p>
+
+        <form id="adminForm">
+
+            <label>Username</label>
+            <input type="text" id="aUser" placeholder="Enter username" required autocomplete="username">
+
+            <label>Password</label>
+            <div class="pw-wrap">
+                <input type="password" id="aPass" placeholder="Enter password" required autocomplete="current-password">
+                <button type="button" aria-label="Show or hide password">Show</button>
+            </div>
+            
+            <p class="forgot" id="forgotLink"><a href="forgot.html?for=admin">Forgot password?</a></p>
+
+            <button type="submit" class="login-btn">Log in</button>
+            <p id="message" role="alert"></p>
+
+        </form>
+
+        <button type="button" id="applyBtn" class="back-home link-btn">
+            Request admin access
+        </button>
+
+        <a href="home.html" class="back-home">
+            Back to Home
+        </a>
+
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

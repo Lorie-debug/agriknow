@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriKnow - Community</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="community">
+
+<header>
+    <a class="logo" href="home.html"><img src="logo.png" alt="">Agri<span>Know</span></a>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="info.html">Learn</a>
+        <a href="community.html" class="active">Community</a>
+        <a href="profile.html">Profile</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<div class="page-title">
+    <h1>Farmer Community</h1>
+    <p>Ask questions, share tips, and learn from other farmers.</p>
+</div>
+
+<section class="community-container">
+
+    <div class="post-box">
+        <h2>Share something with the community</h2>
+        <div class="post-meta">
+            <input id="postTitle" placeholder="Title" maxlength="100">
+            <select id="postType"><option value="question">Question</option><option value="tip">Tip</option><option value="experience">Experience</option></select>
+        </div>
+        <textarea id="postBody" placeholder="Ask a question or share your farming experience..."></textarea>
+        <button class="btn" id="postBtn">Post</button>
+    </div>
+
+    <div id="feed"></div>
+
+</section>
+
+<footer>
+    <p>© 2026 AgriKnow</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriKnow - Farmer Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body" data-page="login">
+    <div class="login-container">
+        <div class="login-logo"><img src="logo.png" alt="AgriKnow" height="80" width="80"></div>
+        <h2>Farmer Login</h2>
+        <p class="login-subtitle">Welcome back. Sign in to join the community.</p>
+
+        <form id="loginForm">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required>
+
+            <label for="password">Password</label>
+            <div class="pw-wrap">
+                <input type="password" id="password" placeholder="Enter your password" required>
+                <button type="button" id="togglePassword">Show</button>
+            </div>
+
+            <p class="forgot"><a href="forgot.html?for=user">Forgot password?</a></p>
+
+            <button type="submit" class="login-btn">Log in</button>
+            <p id="message" role="alert"></p>
+        </form>
+
+        <p class="switch">New to AgriKnow? <a href="signup.html">Create an account</a></p>
+        <a href="home.html" class="back-home">Back to Home</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
