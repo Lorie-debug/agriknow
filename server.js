@@ -223,8 +223,9 @@ app.post('/api/password/forgot', h(async (req, res) => {
   const k1 = `f|${kind}|${email}`, k2 = `f|${req.ip}`;
   if (await limited(k1, 3) || await limited(k2, 10)) return fail(res, 429, 'Too many attempts. Please wait 15 minutes and try again.');
   await miss(k1); await miss(k2);
-  /* sent in the background, and the answer is always the same, so nobody can find out which emails have accounts */
-  waitUntil(sendResetCode(kind, email).catch(e => console.error('Could not send reset code: ' + e.message)));
+  /* the email is sent before answering (serverless functions can be frozen once the response is sent).
+     Errors are only logged, and the answer is always the same, so nobody can find out which emails have accounts */
+  await sendResetCode(kind, email).catch(e => console.error('Could not send reset code: ' + e.message));
   res.json({ ok: true });
 }));
 app.post('/api/password/reset', h(async (req, res) => {
